@@ -83,6 +83,17 @@ try {
 }
 ```
 
+### CSV
+```
+path,value
+media("type"),film
+media("name"),Juice
+media("star"),foo
+media("year"),1991
+media("actors")("name"),foo
+media("soundtrack_artists")("foo"),false
+```
+
 ## Format
 ```
 timeline_quotes:
