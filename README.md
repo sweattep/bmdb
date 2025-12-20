@@ -3,7 +3,86 @@
 - Meme
 - Gene
 - Scene
-  
+
+## Utils
+```
+// Utility: check if a value is an object
+function isObject(val) {
+  return val && typeof val === 'object' && !Array.isArray(val);
+}
+
+// Utility: recursively collect all keys named "foo"
+function collectFooKeys(obj, path = []) {
+  let results = [];
+  for (const key in obj) {
+    const newPath = [...path, key];
+    if (key === 'foo') {
+      results.push({ type: 'key', path: newPath, value: obj[key] });
+    }
+    if (isObject(obj[key])) {
+      results = results.concat(collectFooKeys(obj[key], newPath));
+    }
+  }
+  return results;
+}
+
+// Utility: recursively collect all values equal to "foo"
+function collectFooValues(obj, path = []) {
+  let results = [];
+  for (const key in obj) {
+    const newPath = [...path, key];
+    if (obj[key] === 'foo') {
+      results.push({ type: 'value', path: newPath, value: obj[key] });
+    }
+    if (isObject(obj[key])) {
+      results = results.concat(collectFooValues(obj[key], newPath));
+    }
+  }
+  return results;
+}
+
+// Combined utility: find all "foo" instances (keys and values)
+function findAllFoo(obj) {
+  return [
+    ...collectFooKeys(obj),
+    ...collectFooValues(obj)
+  ];
+}
+
+// NEW Utility: throw error if any values are arrays
+function assertNoArrays(obj, path = []) {
+  for (const key in obj) {
+    const newPath = [...path, key];
+    if (Array.isArray(obj[key])) {
+      throw new Error(`Array value found at path: ${newPath.join('.')}`);
+    }
+    if (isObject(obj[key])) {
+      assertNoArrays(obj[key], newPath);
+    }
+  }
+}
+
+// Example usage:
+const data = {
+  "media": {
+    "type": "film",
+    "name": "Juice",
+    "star": "foo",
+    "year": "1991",
+    "actors": { "name": "foo" },
+    "soundtrack_artists": { "foo": "false" }
+  }
+};
+
+// Run the utilities
+try {
+  assertNoArrays(data); // Will pass since no arrays exist
+  console.log(findAllFoo(data));
+} catch (err) {
+  console.error(err.message);
+}
+```
+
 ## Format
 ```
 timeline_quotes:
