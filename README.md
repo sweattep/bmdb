@@ -4,6 +4,15 @@
 - Gene
 - Scene
 
+## Moat
+- handedness
+- zodiac
+- height
+- agent
+- siblings
+- spouses
+- parents
+
 ## Utils
 ```
 // Utility: check if a value is an object
